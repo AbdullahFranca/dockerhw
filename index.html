@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdullah Franca</title>
+<meta name="description" content="Personal page of Abdullah Franca, infrastructure intern learning Linux, Git and Docker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #e8e6df;
+    --ink: #14263a;
+    --steel: #2c6e8f;
+    --signal: #f0b429;
+    --paper: #f7f6f2;
+    --muted: #51606f;
+    --font: "Bricolage Grotesque", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --sand: #101c2a;
+      --ink: #eef1f4;
+      --paper: #17283b;
+      --muted: #a2b0be;
+      --steel: #5fb0d3;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    background: var(--sand);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+
+  .wrap { width: min(960px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* Hero: a shipping container with corrugated ribs */
+  .hero { padding: 4rem 0 3rem; }
+  .container {
+    position: relative;
+    background:
+      repeating-linear-gradient(90deg,
+        rgba(0,0,0,.14) 0 3px, transparent 3px 22px),
+      var(--steel);
+    color: #fff;
+    border-radius: 6px;
+    padding: clamp(2rem, 6vw, 4rem);
+    border: 6px solid rgba(0,0,0,.18);
+    box-shadow: 0 18px 0 -8px rgba(0,0,0,.12);
+    animation: arrive .7s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .container::before, .container::after {
+    content: ""; position: absolute; top: 14px; width: 14px; height: 14px;
+    background: rgba(0,0,0,.35); border-radius: 50%;
+  }
+  .container::before { left: 14px; }
+  .container::after { right: 14px; }
+  .plate {
+    display: inline-block;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 1.25rem 1.75rem;
+    border-radius: 4px;
+  }
+  .plate .id { font-size: .85rem; color: var(--muted); letter-spacing: .04em; }
+  h1 {
+    font-size: clamp(2.6rem, 9vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.03em;
+  }
+  .tagline { margin-top: 1.5rem; font-size: 1.25rem; max-width: 34ch; }
+  .tagline strong { background: var(--signal); color: #14263a; padding: 0 .35em; border-radius: 3px; }
+
+  @keyframes arrive { from { transform: translateX(-40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .container { animation: none; } }
+
+  /* Content */
+  main { padding-bottom: 3rem; }
+  section { padding: 2rem 0; }
+  h2 { font-size: 1.6rem; font-weight: 600; letter-spacing: -.01em; margin-bottom: .75rem; }
+  p { max-width: 62ch; color: var(--muted); font-size: 1.05rem; }
+
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 1.25rem; }
+  .item {
+    background: var(--paper);
+    border-left: 6px solid var(--signal);
+    padding: 1.1rem 1.25rem;
+    border-radius: 4px;
+  }
+  .item h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: .25rem; color: var(--ink); }
+  .item p { font-size: .98rem; }
+
+  .links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+  .btn {
+    display: inline-block;
+    padding: .7rem 1.2rem;
+    border-radius: 4px;
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--ink);
+    color: var(--sand);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { background: var(--steel); color: #fff; transform: translateY(-2px); }
+  .btn.alt { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+  .btn.alt:hover { background: var(--ink); color: var(--sand); }
+
+  footer { padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .95rem; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+  .version { font-weight: 600; color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="container">
+      <div class="plate">
+        <h1>Abdullah<br>Franca</h1>
+        <div class="id">Based in Kosovo</div>
+      </div>
+      <p class="tagline" style="color:#fff">Learning to build, ship and run software, <strong>one container at a time.</strong></p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="about">
+    <h2>About me</h2>
+    <p>I'm learning how software gets from a laptop to a server, and I like understanding how each piece works instead of just copying commands. This page is my final Docker project, served by nginx inside a container.</p>
+  </section>
+
+  <section id="learning">
+    <h2>What I'm learning</h2>
+    <div class="grid">
+      <div class="item"><h3>Linux</h3><p>Working in the terminal, files, permissions and services.</p></div>
+      <div class="item"><h3>Git &amp; GitHub</h3><p>Branches, commits and sharing work in a team repo.</p></div>
+      <div class="item"><h3>Docker</h3><p>Images, containers, tags and keeping builds small.</p></div>
+      <div class="item"><h3>Cloud (AWS)</h3><p>Networks, servers, storage and databases.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Find me online</h2>
+    <p>My code lives on GitHub.</p>
+    <div class="links">
+      <a class="btn" href="https://github.com/AbdullahFranca" target="_blank" rel="noopener">View my GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Built with HTML and CSS, served by nginx in Docker.</span>
+    <span class="version">Version: v2</span>
+  </div>
+</footer>
+
+</body>
+</html>
